@@ -4,7 +4,7 @@ import type { BlogPost } from '@/types';
 
 interface SEOProps { title: string; description: string; image?: string; article?: BlogPost; noindex?: boolean }
 
-export function SEO({ title, description, image = '/images/cloud.webp', article, noindex = false }: SEOProps) {
+export function SEO({ title, description, image = '/og-cover.png', article, noindex = false }: SEOProps) {
   const { pathname } = useLocation();
   useEffect(() => {
     const origin = (import.meta.env.VITE_SITE_URL || 'https://sahim.dev').replace(/\/$/, '');

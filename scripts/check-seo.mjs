@@ -13,6 +13,7 @@ for(const url of urls){
  for(const [,raw] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)) JSON.parse(raw);
  if(url.pathname.startsWith('/blog/')){assert(html.includes('BlogPosting'));assert(html.includes('<noscript><article>'));}
 }
-for(const name of ['rtb','sync','catalog','cloud'])for(const suffix of ['','-640'])assert(existsSync(`dist/images/${name}${suffix}.webp`));
+const covers=readFileSync('src/data/blog.ts','utf8').matchAll(/"coverImage": "(.*?)\.webp"/g);
+for(const [,cover] of covers)for(const suffix of ['','-640'])assert(existsSync(`dist${cover}${suffix}.webp`));
 for(const name of ['rtb','sync','catalog','cloud'])for(const suffix of ['','-640'])assert(existsSync(`dist/images/project-ui-${name}${suffix}.webp`));
-console.log('PASS: nine route HTML files, unique canonical/social tags, valid schema JSON, article fallback text, eight image assets');
+console.log('PASS: nine route HTML files, unique canonical/social tags, valid schema JSON, article fallback text, all cover and project images present');

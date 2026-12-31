@@ -27,7 +27,7 @@ Copy `.env.example` to `.env.local` for local use, and set the same three variab
 - `src/data/resume.ts`: biography, career, education, skills and project case studies.
 - `src/data/blog.ts`: articles (each `content` entry is a heading, paragraph, list, code block or image; see `src/utils/articleBlocks.ts`), ISO publication dates, tags and official reference links.
 - `public/images/project-ui-*.webp`: generated UI concept previews for project cards and dialogs, with fictional demo data; available at 1280px and 640px.
-- `public/images/`: generated concept artwork in 1280px and 640px WebP versions. These are illustrations, not screenshots of employer systems. Private projects intentionally have no invented demo or repository links.
+- `public/images/blog-*.webp`: photographs used as blog covers. Project previews are illustrations, not screenshots of employer systems.
 - `public/resume.pdf`: existing downloadable resume, edited to show only the city, not the street address. Re-exporting it from FlowCV brings the full address back unless it is removed there too.
 
 New blog entries automatically receive build-time HTML metadata and sitemap entries. The article body includes a no-JavaScript fallback; the interactive application still renders on the client.
@@ -44,14 +44,7 @@ The browser script checks home, blog and article layouts at 320, 390, 768, 1024 
 
 ## Artwork provenance
 
-Generated using the built-in imagegen tool. Each prompt requested a wide 16:9, mobile-crop-safe editorial 3D illustration, dark navy with indigo/cyan light, no text or logos:
-
-- `public/images/rtb.webp`: advertising exchange with luminous signals, glass servers and campaign panels.
-- `public/images/sync.webp`: three database towers connected by light ribbons.
-- `public/images/catalog.webp`: unbranded product tiles and a central browser-like frame.
-- `public/images/cloud.webp`: sculptural cloud over server modules and a deployment path.
-
-The corresponding `-640.webp` files provide smaller card images. Complete generation prompts are preserved in `docs/image-prompts.md`.
+Blog covers are CC0 photographs; sources are listed in `docs/blog-photos.md`. Each cover needs a 1280×720 file and a `-640.webp` version.
 
 Project UI prompts are documented in `docs/project-ui-prompts.md`. The experience count is maintained in `src/data/resume.ts` and displayed consistently as 5+ years.
 

@@ -83,6 +83,7 @@ export interface BlogPost {
   references?: { title: string; url: string }[];
   content: string[]; // one block per entry; see utils/articleBlocks.ts for the supported forms
   coverImage: string;
+  coverAlt: string;
   date: string;
   readTime: string;
   tags: string[];

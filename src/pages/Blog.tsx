@@ -24,7 +24,7 @@ function FeaturedPost() {
             <div className="relative overflow-hidden">
               <img
                 src={post.coverImage} loading="lazy" decoding="async" width={1280} height={720} srcSet={`${post.coverImage.replace('.webp', '-640.webp')} 640w, ${post.coverImage} 1280w`} sizes="(max-width: 767px) 100vw, 50vw"
-                alt={post.title}
+                alt={post.coverAlt}
                 className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:aspect-auto lg:h-full"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-canvas/70 hidden lg:block" />
@@ -75,7 +75,7 @@ function PostCard({ post, index }: { post: (typeof blogPosts)[0]; index: number 
           <div className="relative overflow-hidden">
             <img
               src={post.coverImage} loading="lazy" decoding="async" width={1280} height={720} srcSet={`${post.coverImage.replace('.webp', '-640.webp')} 640w, ${post.coverImage} 1280w`} sizes="(max-width: 767px) 100vw, 50vw"
-              alt={post.title}
+              alt={post.coverAlt}
               className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute bottom-0 left-0 right-0 flex gap-1.5 p-3">
@@ -176,6 +176,7 @@ export function Blog() {
     <div>
       <SEO
         title="Blog — Sahim Sakir"
+        image="/images/blog-laptop-code.webp"
         description="Writing on Laravel, backend architecture, AWS and DevOps from Sahim Sakir, Senior Software Engineer."
       />
 

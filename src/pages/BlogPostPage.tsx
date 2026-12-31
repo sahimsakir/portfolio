@@ -23,7 +23,7 @@ function RelatedPosts({ current }: { current: { slug: string; tags: string[] } }
         {related.map((post) => (
           <Link key={post.slug} to={`/blog/${post.slug}`}>
             <div className="group flex gap-4 overflow-hidden rounded-[16px] border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-indigo/40 hover:shadow-lift">
-              <img src={post.coverImage} alt={post.title} className="h-16 w-24 shrink-0 rounded-xl object-cover" />
+              <img src={post.coverImage} alt={post.coverAlt} className="h-16 w-24 shrink-0 rounded-xl object-cover" />
               <div className="flex flex-col justify-between">
                 <h4 className="text-sm font-medium leading-snug text-ink line-clamp-2 group-hover:text-accent-indigo-soft transition-colors">
                   {post.title}
@@ -74,7 +74,7 @@ export function BlogPostPage() {
       <SEO title={`${post.title} — Sahim Sakir`} description={post.excerpt} image={post.coverImage} article={post} />
 
       <div className="relative min-h-[430px] h-[55vh] w-full overflow-hidden pt-16 sm:h-[60vh]">
-        <img src={post.coverImage} alt={post.title} className="h-full w-full object-cover" />
+        <img src={post.coverImage} alt={post.coverAlt} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent" />
 
         <div className="absolute left-0 right-0 top-20 z-10">
