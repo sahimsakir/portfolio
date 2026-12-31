@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local` for local use, and set the same three variab
 ## Content
 
 - `src/data/resume.ts`: biography, career, education, skills and project case studies.
-- `src/data/blog.ts`: articles, ISO publication dates, tags and official reference links.
+- `src/data/blog.ts`: articles (each `content` entry is a heading, paragraph, list, code block or image; see `src/utils/articleBlocks.ts`), ISO publication dates, tags and official reference links.
 - `public/images/project-ui-*.webp`: generated UI concept previews for project cards and dialogs, with fictional demo data; available at 1280px and 640px.
 - `public/images/`: generated concept artwork in 1280px and 640px WebP versions. These are illustrations, not screenshots of employer systems. Private projects intentionally have no invented demo or repository links.
 - `public/resume.pdf`: existing downloadable resume, edited to show only the city, not the street address. Re-exporting it from FlowCV brings the full address back unless it is removed there too.

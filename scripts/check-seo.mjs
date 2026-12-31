@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const sitemap=readFileSync('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]));
-assert.equal(urls.length,5);
+assert.equal(urls.length,9);
 for(const url of urls){
  const file='dist'+(url.pathname==='/'?'/index.html':url.pathname+'/index.html');
  const html=readFileSync(file,'utf8');
@@ -15,4 +15,4 @@ for(const url of urls){
 }
 for(const name of ['rtb','sync','catalog','cloud'])for(const suffix of ['','-640'])assert(existsSync(`dist/images/${name}${suffix}.webp`));
 for(const name of ['rtb','sync','catalog','cloud'])for(const suffix of ['','-640'])assert(existsSync(`dist/images/project-ui-${name}${suffix}.webp`));
-console.log('PASS: five route HTML files, unique canonical/social tags, valid schema JSON, article fallback text, eight image assets');
+console.log('PASS: nine route HTML files, unique canonical/social tags, valid schema JSON, article fallback text, eight image assets');

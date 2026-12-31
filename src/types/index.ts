@@ -81,7 +81,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   references?: { title: string; url: string }[];
-  content: string[]; // paragraphs; simple structure, no markdown parser required
+  content: string[]; // one block per entry; see utils/articleBlocks.ts for the supported forms
   coverImage: string;
   date: string;
   readTime: string;

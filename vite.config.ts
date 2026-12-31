@@ -1,11 +1,24 @@
 import { defineConfig, loadEnv } from 'vite';
 import { blogPosts } from './src/data/blog';
+import { parseArticleBlock, parseInline } from './src/utils/articleBlocks';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
 export default defineConfig(({ mode }) => {
   const origin = (loadEnv(mode, process.cwd(), '').VITE_SITE_URL || 'https://sahim.dev').replace(/\/$/, '');
   const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
+  const inlineHtml = (text: string) => parseInline(text).map(part => part.type === 'code' ? `<code>${escape(part.text)}</code>` : part.type === 'bold' ? `<strong>${escape(part.text)}</strong>` : escape(part.text)).join('');
+  const blockHtml = (source: string) => {
+    const block = parseArticleBlock(source);
+    switch (block.type) {
+      case 'heading': return `<h2>${escape(block.text)}</h2>`;
+      case 'code': return `<pre><code>${escape(block.text)}</code></pre>`;
+      case 'image': return `<img src="${escape(block.src)}" alt="${escape(block.alt)}"/>`;
+      case 'bullets': return `<ul>${block.items.map(item => `<li>${inlineHtml(item)}</li>`).join('')}</ul>`;
+      case 'steps': return `<ol>${block.items.map(item => `<li>${inlineHtml(item)}</li>`).join('')}</ol>`;
+      default: return `<p>${inlineHtml(block.text)}</p>`;
+    }
+  };
   return {
   plugins: [react(), {
     name: 'static-route-seo',
@@ -20,9 +33,9 @@ export default defineConfig(({ mode }) => {
           .replace(/<meta\s+(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/gs, '');
         const schema = route.post ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: route.post.title, description: route.description, image: origin + route.image, datePublished: route.post.date, author: { '@type': 'Person', name: 'Sahim Sakir', url: origin }, mainEntityOfPage: origin + route.path, keywords: route.post.tags.join(', ') } : null;
         const metadata = `<link rel="canonical" href="${origin}${route.path}"/><meta name="description" content="${escape(route.description)}"/><meta property="og:type" content="${route.post ? 'article' : 'website'}"/><meta property="og:title" content="${escape(route.title)}"/><meta property="og:description" content="${escape(route.description)}"/><meta property="og:url" content="${origin}${route.path}"/><meta property="og:image" content="${origin}${route.image}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(route.title)}"/><meta name="twitter:description" content="${escape(route.description)}"/><meta name="twitter:image" content="${origin}${route.image}"/>${schema ? `<script id="page-schema" type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}`;
-        html = html.replace('</head>', metadata + '</head>');
-        const content = route.post ? `<article><h1>${escape(route.post.title)}</h1>${route.post.content.map(text => text.startsWith('## ') ? `<h2>${escape(text.slice(3))}</h2>` : `<p>${escape(text)}</p>`).join('')}</article>` : `<h1>${escape(route.title)}</h1><p>${escape(route.description)}</p>${blogPosts.map(post => `<p><a href="/blog/${post.slug}">${escape(post.title)}</a></p>`).join('')}`;
-        html = html.replace('<div id="root"></div>', `<div id="root"></div><noscript>${content}</noscript>`);
+        html = html.replace('</head>', () => metadata + '</head>');
+        const content = route.post ? `<article><h1>${escape(route.post.title)}</h1>${route.post.content.map(blockHtml).join('')}</article>` : `<h1>${escape(route.title)}</h1><p>${escape(route.description)}</p>${blogPosts.map(post => `<p><a href="/blog/${post.slug}">${escape(post.title)}</a></p>`).join('')}`;
+        html = html.replace('<div id="root"></div>', () => `<div id="root"></div><noscript>${content}</noscript>`);
         if (route.path === '/') index.source = html;
         else this.emitFile({ type: 'asset', fileName: `${route.path.slice(1)}/index.html`, source: html });
       }

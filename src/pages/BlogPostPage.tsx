@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, Clock, ArrowRight, Tag } from 'lucide-react';
 import { getBlogPostBySlug, blogPosts } from '@/data/blog';
 import { NotFound } from './NotFound';
+import { ArticleContent } from '@/components/common/ArticleContent';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
 import { fadeUp, viewportOnce } from '@/animations/variants';
@@ -130,9 +131,7 @@ export function BlogPostPage() {
 
         <article ref={articleRef} className="space-y-6">
           <p className="text-sm text-ink-dim">By Sahim Sakir · Engineering notes</p>
-          {post.content.map((paragraph, i) => paragraph.startsWith('## ') ? (
-            <h2 key={i} className="pt-5 font-display text-2xl font-semibold text-ink">{paragraph.slice(3)}</h2>
-          ) : <p key={i} className="text-base leading-[1.85] text-ink-dim">{paragraph}</p>)}
+          <ArticleContent content={post.content} />
           <aside className="glass-card p-5">
             <h2 className="font-semibold text-ink">Further reading</h2>
             <ul className="mt-3 space-y-3">{post.references?.map(reference => <li key={reference.url}><a className="text-sm text-accent-indigo underline" href={reference.url} target="_blank" rel="noreferrer">{reference.title}</a></li>)}</ul>
