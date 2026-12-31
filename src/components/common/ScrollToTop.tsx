@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { scrollToPosition } from '@/utils/smoothScroll';
 
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -18,7 +19,7 @@ export function ScrollToTop() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => scrollToPosition(0)}
           aria-label="Scroll to top"
           className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-surface-elevated text-ink shadow-card transition-colors hover:border-accent-indigo/50 hover:text-accent-indigo"
         >

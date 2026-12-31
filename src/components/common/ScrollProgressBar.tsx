@@ -1,14 +1,14 @@
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { motion, useScroll } from 'framer-motion';
 
+// Driven by a motion value and a transform, so scrolling causes no React renders or layout work.
 export function ScrollProgressBar() {
-  const progress = useScrollProgress();
+  const { scrollYProgress } = useScroll();
 
   return (
-    <div className="fixed left-0 top-0 z-50 h-[3px] w-full bg-transparent">
-      <div
-        className="h-full bg-grad-primary transition-[width] duration-150 ease-out"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+    <motion.div
+      aria-hidden
+      className="fixed left-0 top-0 z-50 h-[3px] w-full origin-left bg-grad-primary"
+      style={{ scaleX: scrollYProgress }}
+    />
   );
 }

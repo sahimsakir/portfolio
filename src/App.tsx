@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { Loader } from '@/components/common/Loader';
 import { Layout } from '@/components/layout/Layout';
+import { startSmoothScroll } from '@/utils/smoothScroll';
 import { Home } from '@/pages/Home';
 import { NotFound } from '@/pages/NotFound';
 
@@ -23,6 +24,9 @@ function shouldPlayIntro() {
 
 function App() {
   const [isLoading, setIsLoading] = useState(shouldPlayIntro);
+
+  // A layout effect, so it is ready before any page's own scroll effects run.
+  useLayoutEffect(() => startSmoothScroll(), []);
 
   useEffect(() => {
     if (!isLoading) return;

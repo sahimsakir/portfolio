@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { scrollToPosition } from './smoothScroll';
 
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(' ');
@@ -7,12 +8,8 @@ export function cn(...classes: Array<string | false | null | undefined>): string
 export function scrollToId(id: string) {
   const el = document.getElementById(id.replace('#', ''));
   if (!el) return;
-  // Use window.scrollTo with absolute offsetTop instead of scrollIntoView —
-  // scrollIntoView is relative to the current viewport position and can silently
-  // do nothing when called right after a route change. offsetTop is always
-  // the element's absolute distance from the document top.
   const top = el.offsetTop - 72; // 72px = fixed header height
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  scrollToPosition(Math.max(0, top));
 }
 
 export function isValidEmail(value: string): boolean {

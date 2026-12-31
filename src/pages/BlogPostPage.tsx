@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, Clock, ArrowRight, Tag } from 'lucide-react';
 import { getBlogPostBySlug, blogPosts } from '@/data/blog';
 import { NotFound } from './NotFound';
 import { ArticleContent } from '@/components/common/ArticleContent';
+import { scrollToPosition } from '@/utils/smoothScroll';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
 import { fadeUp, viewportOnce } from '@/animations/variants';
@@ -48,7 +49,7 @@ export function BlogPostPage() {
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    scrollToPosition(0, { instant: true });
   }, [slug]);
 
   useEffect(() => {

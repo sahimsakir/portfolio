@@ -7,10 +7,6 @@
     @apply border-surface-border;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     @apply bg-canvas text-ink font-body antialiased transition-colors duration-300;
   }
@@ -45,9 +41,9 @@
     @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
   }
 
-  /* Premium glass card — soft border, subtle depth, no heavy blur banding */
+  /* Glass-style card. No backdrop blur: it is costly to redraw while scrolling and barely visible here. */
   .glass-card {
-    @apply relative rounded-[20px] border border-white/[0.07] bg-white/[0.025] backdrop-blur-xl;
+    @apply relative rounded-[20px] border border-white/[0.07] bg-white/[0.025];
   }
 
   .glass-card-hover {

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { scrollToPosition } from '@/utils/smoothScroll';
 import { scrollToId } from '@/utils/helpers';
 import { SEO } from '@/components/common/SEO';
 import { Hero } from '@/components/sections/Hero';
@@ -20,7 +21,7 @@ export function Home() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    scrollToPosition(0, { instant: true });
     window.dispatchEvent(new Event('scroll'));
 
     // Links such as /#contact: wait for layout, then scroll to the section.

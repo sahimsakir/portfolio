@@ -10,13 +10,14 @@ import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
 import { fadeUp, scaleIn, viewportOnce } from '@/animations/variants';
 import { useMousePosition, useParallax } from '@/hooks/useMousePosition';
+import { scrollToPosition } from '@/utils/smoothScroll';
 import { cn } from '@/utils/helpers';
 
 function FeaturedPost() {
   const post = blogPosts[0];
   return (
     <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce}>
-      <Link to={`/blog/${post.slug}`}>
+      <Link to={`/blog/${post.slug}`} aria-label={post.title}>
         <div className="group relative overflow-hidden rounded-[24px] border border-white/[0.07] shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-accent-indigo/40 hover:shadow-lift">
           <div className="absolute inset-0 bg-grad-primary-soft opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -68,7 +69,7 @@ function FeaturedPost() {
 function PostCard({ post, index }: { post: (typeof blogPosts)[0]; index: number }) {
   return (
     <motion.div variants={scaleIn} custom={index} initial="hidden" animate="visible">
-      <Link to={`/blog/${post.slug}`}>
+      <Link to={`/blog/${post.slug}`} aria-label={post.title}>
         <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-white/[0.07] bg-white/[0.025] shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-accent-indigo/40 hover:shadow-lift">
           <div className="absolute inset-0 bg-grad-primary-soft opacity-0 transition-opacity duration-500 group-hover:opacity-100 rounded-[20px]" />
 
@@ -156,7 +157,7 @@ export function Blog() {
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    scrollToPosition(0, { instant: true });
   }, []);
 
   useEffect(() => { setPage(1); }, [search, activeTag]);
@@ -347,7 +348,7 @@ export function Blog() {
                 page={page} total={totalPages}
                 onChange={(p) => {
                   setPage(p);
-                  window.scrollTo({ top: 480, behavior: 'smooth' });
+                  scrollToPosition(480);
                 }}
               />
             </motion.div>

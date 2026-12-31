@@ -6,6 +6,7 @@ import type { ProjectItem } from '@/types';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { setScrollLocked } from '@/utils/smoothScroll';
 import { fadeUp, scaleIn, viewportOnce } from '@/animations/variants';
 
 export function Projects() {
@@ -17,6 +18,7 @@ export function Projects() {
     const previous = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    setScrollLocked(true);
     dialogRef.current?.focus();
     const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setActive(null);
@@ -29,7 +31,7 @@ export function Projects() {
       }
     };
     document.addEventListener('keydown', keydown);
-    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown', keydown); previous?.focus(); };
+    return () => { document.body.style.overflow = overflow; setScrollLocked(false); document.removeEventListener('keydown', keydown); previous?.focus(); };
   }, [active]);
 
   return (
@@ -112,13 +114,13 @@ export function Projects() {
             onClick={() => setActive(null)}
           >
             <motion.div
-              ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" tabIndex={-1}
+              ref={dialogRef} data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="project-title" tabIndex={-1}
               variants={scaleIn}
               initial="hidden"
               animate="visible"
               exit="hidden"
               onClick={(e) => e.stopPropagation()}
-              className="glass-card max-h-[85vh] w-full max-w-2xl overflow-y-auto p-0"
+              className="glass-card !bg-surface max-h-[85vh] w-full max-w-2xl overflow-y-auto p-0"
             >
               <div className="relative">
                 <img
