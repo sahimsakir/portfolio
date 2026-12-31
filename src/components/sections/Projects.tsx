@@ -120,7 +120,7 @@ export function Projects() {
               animate="visible"
               exit="hidden"
               onClick={(e) => e.stopPropagation()}
-              className="glass-card !bg-surface max-h-[85vh] w-full max-w-2xl overflow-y-auto p-0"
+              className="glass-card dialog-surface max-h-[85vh] w-full max-w-2xl overflow-y-auto p-0"
             >
               <div className="relative">
                 <img
