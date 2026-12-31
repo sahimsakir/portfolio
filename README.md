@@ -1,86 +1,60 @@
 # Sahim Sakir — Portfolio
 
-A premium, dark-themed portfolio built with React 19, TypeScript, Vite, Tailwind CSS and Framer Motion.
+React 19, TypeScript, Vite, Tailwind CSS and Framer Motion portfolio with selected project contributions and an engineering blog.
 
-## Getting started
+## Development
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
-```
-
-Build for production:
-
-```bash
 npm run build
+npm run lint
 npm run preview
 ```
 
-## Editing content
+## Configuration
 
-All content lives in `src/data/`. Entries marked `draft: true` are never shown on the site.
+Set `VITE_SITE_URL` to the final public origin before building (defaults to the existing `https://sahim.dev`). The build generates canonical and social metadata, article schema, individual blog HTML files, sitemap and robots.txt. Serve the generated route directories before applying an SPA fallback for unknown routes. Client-side unknown routes show a noindex 404; configure real HTTP 404 responses on your host as appropriate.
 
-| To do | Location | Notes |
-|---|---|---|
-| Publish projects | `src/data/resume.ts` → `allProjects` | Two drafts remain (Ad Analytics Platform, Infrastructure-as-Code Toolkit). Replace the placeholder text, then delete the `draft` line |
-| Publish blog posts | `src/data/blog.ts` → `allPosts` | Same as projects. Also add each post's URL to `public/sitemap.xml` |
-| Certification issuers | `src/data/resume.ts` → `certifications` | "Certified DevOps Engineering", "The Ideas Challenge" and "Cyber Crime Awareness Program" have no `issuer` yet |
-| Stats | `src/data/resume.ts` → `achievements` | Update as they change |
-| Share image | `public/og-cover.svg` | Export to `public/og-cover.png` (1200×630) after editing; the PNG is what gets shared |
+The contact form opens the visitor's email app by default. Optional direct delivery requires all three variables: `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`. Never place private credentials in Vite environment variables.
 
-### Contact form
+Copy `.env.example` to `.env.local` for local use, and set the same three variables in Vercel (then redeploy). The EmailJS template receives `from_name`, `from_email`, `subject` and `message`.
 
-Copy `.env.example` to `.env.local` and fill in your [EmailJS](https://emailjs.com) IDs (set the same
-variables on your host, then rebuild). The template receives `from_name`, `from_email`, `subject` and
-`message`. Until this is configured, the form opens the visitor's email app with the message filled in.
+`vercel.json` sends unknown paths to `index.html`; the generated blog pages are served first.
 
-### Hosting
+## Content
 
-This is a single-page app, so the host must serve `index.html` for unknown paths, or direct links to
-`/blog/...` will return a 404. For Nginx:
+- `src/data/resume.ts`: biography, career, education, skills and project case studies.
+- `src/data/blog.ts`: articles, ISO publication dates, tags and official reference links.
+- `public/images/project-ui-*.webp`: generated UI concept previews for project cards and dialogs, with fictional demo data; available at 1280px and 640px.
+- `public/images/`: generated concept artwork in 1280px and 640px WebP versions. These are illustrations, not screenshots of employer systems. Private projects intentionally have no invented demo or repository links.
+- `public/resume.pdf`: existing downloadable resume, edited to show only the city, not the street address. Re-exporting it from FlowCV brings the full address back unless it is removed there too.
 
-```nginx
-location / {
-  try_files $uri $uri/ /index.html;
-}
+New blog entries automatically receive build-time HTML metadata and sitemap entries. The article body includes a no-JavaScript fallback; the interactive application still renders on the client.
+
+## Browser checks
+
+```sh
+npx playwright install chromium
+npm run dev -- --host 127.0.0.1
+node scripts/check-ui.mjs
 ```
 
-## Tech stack
+The browser script checks home, blog and article layouts at 320, 390, 768, 1024 and 1440px; image loading; featured article search; and Escape dismissal for project dialogs. Run it against the local development server.
 
-React 19 · TypeScript · Vite · Tailwind CSS · Framer Motion · React Router · React Hook Form ·
-EmailJS · Lucide Icons · React Icons (brand marks) · General Sans + JetBrains Mono
+## Artwork provenance
 
-## Project structure
+Generated using the built-in imagegen tool. Each prompt requested a wide 16:9, mobile-crop-safe editorial 3D illustration, dark navy with indigo/cyan light, no text or logos:
 
-```
-src/
- ├── assets/        static images
- ├── components/
- │   ├── common/    Loader, SEO, ScrollToTop, ErrorBoundary, etc.
- │   ├── layout/    Header, Footer, Layout
- │   ├── sections/  Hero, About, Skills, Experience, Projects, etc.
- │   └── ui/        Button, Card, Badge, SectionHeading
- ├── pages/         Home, Blog, BlogPostPage, NotFound
- ├── hooks/         useScrollProgress, useMousePosition, useActiveSection, useDialog
- ├── context/       ThemeContext (dark/light)
- ├── animations/    Framer Motion variants
- ├── data/          resume.ts — single source of truth for all content
- ├── constants/     nav links, site URL, EmailJS config
- ├── services/      emailService.ts
- └── types/         shared TypeScript interfaces
-```
+- `public/images/rtb.webp`: advertising exchange with luminous signals, glass servers and campaign panels.
+- `public/images/sync.webp`: three database towers connected by light ribbons.
+- `public/images/catalog.webp`: unbranded product tiles and a central browser-like frame.
+- `public/images/cloud.webp`: sculptural cloud over server modules and a deployment path.
 
-## Design notes
+The corresponding `-640.webp` files provide smaller card images. Complete generation prompts are preserved in `docs/image-prompts.md`.
 
-Redesigned around Linear / Raycast / Vercel-style product aesthetics: near-black canvas
-(`#0A0A0C`), an indigo → cyan gradient accent (`#6366F1` → `#22D3EE`), refined glassmorphism
-cards with a subtle hover-lift, and General Sans (display/body) paired with JetBrains Mono
-(labels, code, technical values). A light mode toggle is available in the header.
+Project UI prompts are documented in `docs/project-ui-prompts.md`. The experience count is maintained in `src/data/resume.ts` and displayed consistently as 5+ years.
 
-Signature motifs:
-- **kbd-style section labels** — small pulsing dot + tracked uppercase text, replacing generic section headers
-- **Percentage-based skills dashboard** — animated circular rings for featured skills, animated linear bars for the full category breakdown
-- **Engineer-themed preloader** — a simulated build pipeline (`git commit` → `npm install` → compile → test → deploy → ✓) instead of a generic spinner; plays once per browser session
-- **Rotating hero titles** + floating tech-stack icons + a live "status card" mockup in place of a literal terminal window
-- Ripple micro-interaction on primary buttons, hover-lift on every card, image zoom on project thumbnails
+### Project UI design directions
 
+Each project preview uses its own visual system: violet/coral RTB analytics with an icon rail, amber terminal-style data operations with top navigation, an ivory/terracotta editorial storefront without a sidebar, and a mint/forest release workspace with a grouped sidebar.

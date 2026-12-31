@@ -29,16 +29,13 @@ export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  context?: string; // employer or client the work was done for
-  screenshot?: string;
-  draft?: boolean;
+  screenshot: string;
   technologies: string[];
   github: string | null;
   demo: string | null;
-  // When any of these three are set, the card gets a "view details" dialog.
-  challenges?: string;
-  solution?: string;
-  architecture?: string;
+  challenges: string;
+  solution: string;
+  architecture: string;
   features: string[];
   featured: boolean;
 }
@@ -83,9 +80,9 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  references?: { title: string; url: string }[];
   content: string[]; // paragraphs; simple structure, no markdown parser required
   coverImage: string;
-  draft?: boolean;
   date: string;
   readTime: string;
   tags: string[];

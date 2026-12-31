@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { HAS_PROJECTS } from '@/constants';
 import { scrollToId } from '@/utils/helpers';
 import { SEO } from '@/components/common/SEO';
 import { Hero } from '@/components/sections/Hero';
@@ -34,13 +33,14 @@ export function Home() {
     <>
       <SEO
         title="Sahim Sakir — Senior Software Engineer"
-        description="Portfolio of Sahim Sakir, a Senior Software Engineer specializing in Laravel, PHP, AWS, Docker and scalable backend architecture."
+        image="/og-cover.png"
+        description="Portfolio of Sahim Sakir, a Senior Software Engineer with 5+ years of experience specializing in Laravel, PHP, AWS, Docker and scalable backend architecture."
       />
       <Hero />
       <About />
       <Skills />
       <Experience />
-      {HAS_PROJECTS && <Projects />}
+      <Projects />
       <Achievements />
       <Education />
       <Certifications />

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { HAS_BLOG } from '@/constants';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { Loader } from '@/components/common/Loader';
@@ -44,8 +43,8 @@ function App() {
               <Suspense fallback={<div className="min-h-screen" />}>
                 <Routes>
                   <Route path="/" element={<Home />} />
-                  {HAS_BLOG && <Route path="/blog" element={<Blog />} />}
-                  {HAS_BLOG && <Route path="/blog/:slug" element={<BlogPostPage />} />}
+                  <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogPostPage />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

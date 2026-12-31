@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { EMAILJS_ENABLED } from '@/constants';
 import { personal } from '@/data/resume';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
@@ -190,7 +191,7 @@ export function Contact() {
                     </>
                   ) : (
                     <>
-                      <Send size={16} /> Send message
+                      <Send size={16} /> {EMAILJS_ENABLED ? 'Send message' : 'Open email app'}
                     </>
                   )}
                 </button>

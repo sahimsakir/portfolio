@@ -14,8 +14,7 @@ import logoJbConnect from '@/assets/images/jbc-favicon.jpg';
 import logoAdplay from '@/assets/images/adplay_mobile_logo.jpeg';
 import logoNvisio from '@/assets/images/nvisio_solutions_logo.jpeg';
 import logoBanglamark from '@/assets/images/banglamark.jpg';
-import project1Placeholder from '@/assets/images/project-porfolio-1.png';
-import project4Placeholder from '@/assets/images/project-4-placeholder.svg';
+
 
 export const personal = {
   name: 'Sahim Sakir',
@@ -27,7 +26,7 @@ export const personal = {
   phone: '01516117503',
   photo: profilePhoto,
   summary:
-    'I am a dedicated Software Engineer specializing in Laravel and PHP, with expertise in MySQL, MongoDB, AWS, and Docker. I focus on building scalable, high-performance applications while ensuring efficient backend architecture, security, and server management. Proficient in HTML, CSS, and JavaScript, I create seamless user experiences. My skills in cloud deployment and DevOps enhance system efficiency and reliability. Passionate about problem-solving and continuous learning, I thrive on developing innovative, user-friendly solutions.',
+    'I bring 5+ years of experience building backend services and business applications with PHP and Laravel, and help deliver them with AWS, Docker and Terraform. Since 2021, my work has spanned product catalogs, e-commerce, interactive web experiences and advertising technology. At AdPlay, I worked on real-time bidding, campaign management and MongoDB-to-SQL Server reporting integrations. At JB Connect, I work across application delivery, APIs, testing and cloud deployment. I care about clear data models, efficient queries and systems that teams can maintain.',
   languages: ['Bengali', 'English'],
   resumeUrl: '/resume.pdf',
 };
@@ -135,13 +134,7 @@ export const experience: ExperienceItem[] = [
     position: 'Senior Lead Software Engineer',
     duration: '06/2024 — Present',
     location: 'Dhaka, Bangladesh',
-    summary: [
-      'Designed and enhanced system architectures for 10+ large-scale projects, improving scalability and maintainability.',
-      'Used Laravel, AWS, Docker and CI/CD to achieve 30% faster deployment cycles.',
-      'Work across AWS services including EC2, ECS, S3, RDS, SQS, Lambda and CloudWatch.',
-      'Manage containers and infrastructure as code with Docker, AWS CDK and Terraform.',
-      'Build RESTful APIs and WebSocket services backed by MySQL, PostgreSQL and Redis.',
-    ],
+    summary: ['Develop and maintain business applications with Laravel, PHP, JavaScript and relational databases.', 'Work across backend features, frontend integration, testing and issue resolution in a Scrum delivery process.', 'Configure AWS deployment workflows with Docker, Terraform, CodePipeline, CodeDeploy and CloudWatch.', 'Build APIs and support reliable releases through full-flow testing and infrastructure maintenance.'],
     technologies: [
       'Laravel',
       'PHP',
@@ -163,15 +156,7 @@ export const experience: ExperienceItem[] = [
     position: 'Software Engineer',
     duration: '09/2023 — 05/2024',
     location: 'Dhaka, Bangladesh',
-    summary: [
-      'Built and maintained high-performance backend services using Laravel (8–10) and PHP 7–8 for high-traffic ad-tech platforms.',
-      'Designed and optimized RESTful APIs handling millions of ad requests with low latency.',
-      'Refactored legacy codebases, reducing technical debt by 30%.',
-      'Optimized MySQL and MongoDB queries and indexes, improving data retrieval speed by 40%.',
-      'Implemented automated data pipelines and scheduled jobs to process large volumes of ad analytics data.',
-      'Integrated third-party ad and real-time bidding (RTB) APIs, improving targeting and fill rates.',
-      'Tuned Apache/Nginx and PHP-FPM configurations, cutting response times by 35% and sustaining 99.9% uptime.',
-    ],
+    summary: ['Built and maintained PHP real-time bidding services and a Laravel campaign management system.', 'Integrated Google Authorized Buyers, MaxMind GeoIP2 and WURFL for bidding and audience context.', 'Worked on audience targeting, remarketing and frequency-capping logic.', 'Synchronized MongoDB advertising data into SQL Server for reporting using scheduled jobs.', 'Tuned Apache and PHP runtime settings and supported AWS-hosted services.'],
     technologies: ['Laravel', 'PHP', 'MySQL', 'MongoDB', 'AWS', 'Apache', 'Nginx', 'JavaScript', 'Bootstrap'],
   },
   {
@@ -181,14 +166,7 @@ export const experience: ExperienceItem[] = [
     position: 'Full Stack Developer',
     duration: '02/2022 — 08/2023',
     location: 'Dhaka, Bangladesh',
-    summary: [
-      'Built scalable Laravel (5–10) / PHP (5–8) applications serving 100K+ daily users.',
-      'Implemented 50+ stored procedures across MongoDB, MySQL and SQL Server to optimize data processing.',
-      'Automated database jobs, cutting manual intervention by 40%.',
-      'Delivered 100% mobile-responsive UIs with HTML, CSS, JavaScript and Bootstrap.',
-      'Expanded a multi-database report-syncing application, reducing sync time by 40%.',
-      'Improved server configurations, boosting site speed by 50% and cutting crashes by 30%.',
-    ],
+    summary: ['Delivered corporate websites, product viewers and application features using Laravel, MySQL and JavaScript.', 'Built interactive 3D package viewers with three.js and explored browser-based AR with WebXR.', 'Maintained SIG Micro and Ayojok.com features, resolved defects and refined responsive layouts.', 'Managed hosting and releases on Bluehost and Hostinger.'],
     technologies: [
       'Laravel',
       'PHP',
@@ -208,106 +186,11 @@ export const experience: ExperienceItem[] = [
     position: 'Development & Project Engineer',
     duration: '02/2021 — 02/2022',
     location: 'Dhaka, Bangladesh',
-    summary: [
-      'Enhanced catalogue-based company and product websites with Laravel, improving engagement by 20%.',
-      'Grew a coupon and deals platform, increasing daily transactions by 35%.',
-      'Managed the admin panel and front end for an e-commerce platform with 500K+ products.',
-      'Built tender-request sites for multiple business units, cutting processing time by 50%.',
-    ],
+    summary: ['Built and maintained Laravel product-catalog websites for Banglamark and Liugong Bangladesh.', 'Developed tender landing pages for business units and worked on the Flokoin homepage.', 'Maintained Kablewala e-commerce administration and storefront features.', 'Implemented responsive pages with HTML, CSS, JavaScript and Bootstrap.'],
     technologies: ['Laravel', 'HTML', 'CSS', 'JavaScript', 'Bootstrap'],
   },
 ];
 
-// Entries marked `draft: true` are never shown on the site. Fill in the real details, then
-// delete the `draft` line to publish. The section and nav link appear once one is published.
-const allProjects: ProjectItem[] = [
-  {
-    id: 'ad-serving-backend',
-    title: 'Ad-Tech Backend & Reporting',
-    context: 'AdPlay Technology',
-    description:
-      'Backend services and RESTful APIs for high-traffic ad platforms, handling millions of ad requests with low latency.',
-    technologies: ['Laravel', 'PHP', 'MySQL', 'MongoDB', 'AWS', 'Nginx'],
-    github: null,
-    demo: null,
-    features: [
-      'Query and index tuning that improved data retrieval speed by 40%',
-      'Real-time bidding and third-party ad API integrations',
-      'Tracking and reporting for advertisers and publishers',
-      'Server tuning that cut response times by 35%',
-    ],
-    featured: true,
-  },
-  {
-    id: 'report-sync',
-    title: 'Multi-Database Report Sync',
-    context: 'Nvisio Solutions',
-    description:
-      'Expanded a report-syncing application that brings together data from MongoDB, MySQL and SQL Server on AWS.',
-    technologies: ['Laravel', 'MongoDB', 'MySQL', 'SQL Server', 'AWS'],
-    github: null,
-    demo: null,
-    features: ['Reduced data sync time by 40%', 'Worked across three database engines'],
-    featured: true,
-  },
-  {
-    id: 'ecommerce-admin',
-    title: 'E-Commerce Admin & Storefront',
-    context: 'Banglamark Group',
-    description:
-      'Managed and upgraded the admin panel and front end of an e-commerce platform with 500K+ products.',
-    technologies: ['Laravel', 'JavaScript', 'Bootstrap', 'HTML', 'CSS'],
-    github: null,
-    demo: null,
-    features: ['Catalogue of 500K+ products', 'Covered both the admin panel and the front end'],
-    featured: false,
-  },
-  {
-    id: 'coupon-platform',
-    title: 'Coupon & Deals Platform',
-    context: 'Banglamark Group',
-    description: 'Expanded a coupon and deals platform and optimized its front-end performance.',
-    technologies: ['Laravel', 'JavaScript', 'Bootstrap', 'HTML', 'CSS'],
-    github: null,
-    demo: null,
-    features: ['Increased daily transactions by 35%', 'Optimized front-end performance'],
-    featured: false,
-  },
-  {
-    id: 'project-1',
-    title: 'PLACEHOLDER — Ad Analytics Platform',
-    description:
-      'PLACEHOLDER — A high-throughput ad analytics dashboard processing real-time bidding data with automated reporting pipelines. Replace with your real project description.',
-    screenshot: project1Placeholder,
-    draft: true,
-    technologies: ['Laravel', 'MySQL', 'MongoDB', 'AWS', 'Redis'],
-    github: null,
-    demo: null,
-    challenges: 'PLACEHOLDER — describe the hardest technical problem you solved.',
-    solution: 'PLACEHOLDER — describe your approach and why it worked.',
-    architecture: 'PLACEHOLDER — describe the system architecture (services, queues, DB layout).',
-    features: ['PLACEHOLDER feature one', 'PLACEHOLDER feature two', 'PLACEHOLDER feature three'],
-    featured: true,
-  },
-  {
-    id: 'project-4',
-    title: 'PLACEHOLDER — Infrastructure-as-Code Toolkit',
-    description:
-      'PLACEHOLDER — A Terraform + AWS CDK toolkit standardizing deployments across environments, cutting release time by 30%. Replace with your real project description.',
-    screenshot: project4Placeholder,
-    draft: true,
-    technologies: ['Terraform', 'AWS CDK', 'Docker', 'CI/CD'],
-    github: null,
-    demo: null,
-    challenges: 'PLACEHOLDER — describe the hardest technical problem you solved.',
-    solution: 'PLACEHOLDER — describe your approach and why it worked.',
-    architecture: 'PLACEHOLDER — describe the system architecture.',
-    features: ['PLACEHOLDER feature one', 'PLACEHOLDER feature two', 'PLACEHOLDER feature three'],
-    featured: false,
-  },
-];
-
-export const projects = allProjects.filter((project) => !project.draft);
 
 export const education: EducationItem[] = [
   {
@@ -321,8 +204,6 @@ export const education: EducationItem[] = [
 ];
 
 export const certifications: CertificationItem[] = [
-  { id: 'cert-1', title: 'Certified DevOps Engineering' },
-  { id: 'cert-2', title: 'The Ideas Challenge', year: '2018' },
   {
     id: 'cert-3',
     title: 'Hult Prize — Organizing Committee',
@@ -371,7 +252,6 @@ export const certifications: CertificationItem[] = [
     year: '2007',
     location: 'Chattogram, Bangladesh',
   },
-  { id: 'cert-8', title: 'Cyber Crime Awareness Program' },
 ];
 
 export const volunteering: VolunteerItem[] = [
@@ -425,4 +305,103 @@ export const techStack: string[] = [
   'FastAPI',
   'Ubuntu',
   'CentOS',
+];
+
+export const projects: ProjectItem[] = [
+  {
+    "id": "rtb",
+    "title": "Real-Time Bidding & Campaign Management",
+    "description": "Backend engineering for an advertising platform: PHP bidding services, a Laravel CMS, audience targeting and reporting integrations.",
+    "screenshot": "/images/project-ui-rtb.webp",
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "MongoDB",
+      "SQL Server",
+      "AWS"
+    ],
+    "github": null,
+    "demo": null,
+    "challenges": "Responding to bid requests while keeping campaign rules, audience context and reporting consistent.",
+    "solution": "Integrated bidding and targeting logic with campaign configuration, geolocation and device intelligence.",
+    "architecture": "PHP bidder and Laravel CMS, with MongoDB data synchronized to SQL Server through scheduled jobs.",
+    "features": [
+      "OpenRTB response handling",
+      "Audience targeting and frequency capping",
+      "Google Authorized Buyers integration",
+      "Campaign administration and reporting"
+    ],
+    "featured": true
+  },
+  {
+    "id": "sync",
+    "title": "Advertising Data Sync Pipeline",
+    "description": "A scheduled data pipeline moving advertising records from MongoDB into SQL Server for reporting.",
+    "screenshot": "/images/project-ui-sync.webp",
+    "technologies": [
+      "PHP",
+      "MongoDB",
+      "SQL Server",
+      "AWS"
+    ],
+    "github": null,
+    "demo": null,
+    "challenges": "Reconciling document-oriented source data with relational reporting structures.",
+    "solution": "Mapped source records into reporting tables and automated transfers through scheduled processing.",
+    "architecture": "MongoDB source \u2192 PHP synchronization jobs \u2192 SQL Server reporting database.",
+    "features": [
+      "Source-to-target field mapping",
+      "Scheduled data transfers",
+      "Relational reporting integration"
+    ],
+    "featured": true
+  },
+  {
+    "id": "catalog",
+    "title": "Product Catalog & Commerce Websites",
+    "description": "Laravel websites and commerce features built during my work at Banglamark, including product catalogs, tender pages and storefront administration.",
+    "screenshot": "/images/project-ui-catalog.webp",
+    "technologies": [
+      "Laravel",
+      "MySQL",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "github": null,
+    "demo": null,
+    "challenges": "Presenting business and product information clearly while supporting administration workflows.",
+    "solution": "Built reusable page layouts and connected product content to Laravel-backed administration.",
+    "architecture": "Laravel application with MySQL storage and responsive Bootstrap interfaces.",
+    "features": [
+      "Product catalog pages",
+      "Administration and storefront features",
+      "Tender landing pages",
+      "Responsive business websites"
+    ],
+    "featured": false
+  },
+  {
+    "id": "cloud",
+    "title": "AWS Deployment Infrastructure",
+    "description": "Infrastructure and delivery configuration for a Laravel development API using Terraform and AWS deployment services.",
+    "screenshot": "/images/project-ui-cloud.webp",
+    "technologies": [
+      "Terraform",
+      "AWS",
+      "Docker",
+      "CI/CD"
+    ],
+    "github": null,
+    "demo": null,
+    "challenges": "Keeping environment configuration and deployment steps repeatable and reviewable.",
+    "solution": "Defined infrastructure in Terraform and connected release workflows with AWS deployment and logging services.",
+    "architecture": "Application Load Balancer, EC2 Auto Scaling, CodePipeline, CodeDeploy and CloudWatch logs.",
+    "features": [
+      "Infrastructure as code",
+      "Application deployment pipeline",
+      "Load balancing and instance configuration",
+      "Centralized application logs"
+    ],
+    "featured": false
+  }
 ];
