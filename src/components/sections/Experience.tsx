@@ -26,7 +26,7 @@ export function Experience() {
               viewport={viewportOnce}
               className="relative"
             >
-              <span className="absolute -left-[41px] top-2 h-3.5 w-3.5 rounded-full border-2 border-canvas bg-accent-indigo sm:-left-[49px]" />
+              <span className="absolute -left-[40px] top-2 h-[15px] w-[15px] rounded-full border-2 border-canvas bg-accent-indigo sm:-left-[48px]" />
 
               <Card className="w-full">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

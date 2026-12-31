@@ -73,7 +73,7 @@ export function About() {
                     viewport={viewportOnce}
                     className="relative"
                   >
-                    <span className="absolute -left-[29px] top-1 h-3 w-3 rounded-full border-2 border-canvas bg-accent-indigo" />
+                    <span className="absolute -left-[31px] top-1 h-[13px] w-[13px] rounded-full border-2 border-canvas bg-accent-indigo" />
                     <p className="font-mono text-xs text-ink-faint">{item.duration}</p>
                     <p className="font-display text-base font-semibold text-ink">{item.position}</p>
                     <p className="text-sm text-ink-dim">{item.company}</p>
