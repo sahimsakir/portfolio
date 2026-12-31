@@ -77,19 +77,20 @@ export function Projects() {
                   </div>
 
                   <div className="mt-6 flex items-center gap-3">
+                    {/* The ::after layer covers the whole card, so clicking anywhere on it opens the details. */}
                     <button
                       onClick={() => setActive(project)}
-                      className="font-mono text-xs text-accent-indigo hover:underline"
+                      className="font-mono text-xs text-accent-indigo after:absolute after:inset-0 after:content-[''] hover:underline group-hover:underline"
                     >
                       view details →
                     </button>
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noreferrer" aria-label="GitHub repo">
+                      <a href={project.github} target="_blank" rel="noreferrer" aria-label="GitHub repo" className="relative z-10">
                         <Github size={16} className="text-ink-dim hover:text-ink" />
                       </a>
                     )}
                     {project.demo && (
-                      <a href={project.demo} target="_blank" rel="noreferrer" aria-label="Live demo">
+                      <a href={project.demo} target="_blank" rel="noreferrer" aria-label="Live demo" className="relative z-10">
                         <ExternalLink size={16} className="text-ink-dim hover:text-ink" />
                       </a>
                     )}
