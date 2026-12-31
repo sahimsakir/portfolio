@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, animate } from 'framer-motion';
+import { motion, useInView, useReducedMotion, animate } from 'framer-motion';
 import { achievements } from '@/data/resume';
 import { fadeUp, viewportOnce } from '@/animations/variants';
 
 function Counter({ value, suffix }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (!isInView) return;
     const controls = animate(0, value, {
-      duration: 1.4,
+      duration: reduceMotion ? 0 : 1.4,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
     });
     return () => controls.stop();
-  }, [isInView, value]);
+  }, [isInView, value, reduceMotion]);
 
   return (
     <span ref={ref} className="font-display text-4xl font-semibold text-ink sm:text-5xl">
@@ -46,9 +47,6 @@ export function Achievements() {
             </motion.div>
           ))}
         </div>
-        <p className="mt-4 text-center font-mono text-[11px] text-ink-faint">
-          figures are estimates derived from the résumé timeline — replace with verified numbers
-        </p>
       </div>
     </section>
   );

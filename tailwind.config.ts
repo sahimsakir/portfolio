@@ -18,7 +18,7 @@ export default {
         ink: {
           DEFAULT: '#F2F2F5',
           dim: '#9797A3',
-          faint: '#5C5C66',
+          faint: '#82828E',
         },
         accent: {
           indigo: '#6366F1',

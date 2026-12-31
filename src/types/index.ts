@@ -21,7 +21,6 @@ export interface ExperienceItem {
   position: string;
   duration: string;
   location: string;
-  isPlaceholderLogo: boolean;
   summary: string[];
   technologies: string[];
 }
@@ -30,14 +29,16 @@ export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  screenshot: string;
-  isPlaceholderScreenshot: boolean;
+  context?: string; // employer or client the work was done for
+  screenshot?: string;
+  draft?: boolean;
   technologies: string[];
   github: string | null;
   demo: string | null;
-  challenges: string;
-  solution: string;
-  architecture: string;
+  // When any of these three are set, the card gets a "view details" dialog.
+  challenges?: string;
+  solution?: string;
+  architecture?: string;
   features: string[];
   featured: boolean;
 }
@@ -48,12 +49,19 @@ export interface EducationItem {
   degree: string;
   duration: string;
   location: string;
+  result?: string;
+}
+
+export interface VolunteerItem {
+  id: string;
+  role: string;
+  organisation: string;
 }
 
 export interface CertificationItem {
   id: string;
   title: string;
-  issuer: string;
+  issuer?: string;
   year?: string;
   location?: string;
 }
@@ -77,7 +85,7 @@ export interface BlogPost {
   excerpt: string;
   content: string[]; // paragraphs; simple structure, no markdown parser required
   coverImage: string;
-  isPlaceholderCover: boolean;
+  draft?: boolean;
   date: string;
   readTime: string;
   tags: string[];

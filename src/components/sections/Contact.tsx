@@ -10,7 +10,7 @@ import type { ContactFormData } from '@/types';
 import { sendContactMessage } from '@/services/emailService';
 import { createRipple } from '@/utils/helpers';
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'mailto' | 'error';
 
 export function Contact() {
   const [status, setStatus] = useState<Status>('idle');
@@ -24,7 +24,11 @@ export function Contact() {
   const onSubmit = async (data: ContactFormData) => {
     setStatus('sending');
     try {
-      await sendContactMessage(data);
+      const result = await sendContactMessage(data);
+      if (result === 'mailto') {
+        setStatus('mailto');
+        return;
+      }
       setStatus('success');
       reset();
     } catch {
@@ -78,7 +82,13 @@ export function Contact() {
             </Card>
           </motion.div>
 
-          <motion.div variants={fadeUp} custom={1} initial="hidden" whileInView="visible" viewport={viewportOnce}>
+          <motion.div
+            variants={fadeUp}
+            custom={1}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+          >
             <Card>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -88,11 +98,18 @@ export function Contact() {
                     </label>
                     <input
                       id="name"
+                      autoComplete="name"
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
                       {...register('name', { required: 'Name is required' })}
                       className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-indigo/60"
                       placeholder="Jane Doe"
                     />
-                    {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name.message}</p>}
+                    {errors.name && (
+                      <p id="name-error" role="alert" className="mt-1 text-xs text-red-400">
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label htmlFor="email" className="mb-2 block font-mono text-xs text-ink-dim">
@@ -100,6 +117,9 @@ export function Contact() {
                     </label>
                     <input
                       id="email"
+                      autoComplete="email"
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                       type="email"
                       {...register('email', {
                         required: 'Email is required',
@@ -108,7 +128,11 @@ export function Contact() {
                       className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-indigo/60"
                       placeholder="jane@company.com"
                     />
-                    {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>}
+                    {errors.email && (
+                      <p id="email-error" role="alert" className="mt-1 text-xs text-red-400">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -118,11 +142,17 @@ export function Contact() {
                   </label>
                   <input
                     id="subject"
+                    aria-invalid={!!errors.subject}
+                    aria-describedby={errors.subject ? 'subject-error' : undefined}
                     {...register('subject', { required: 'Subject is required' })}
                     className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-indigo/60"
                     placeholder="Role, project, or collaboration"
                   />
-                  {errors.subject && <p className="mt-1 text-xs text-red-400">{errors.subject.message}</p>}
+                  {errors.subject && (
+                    <p id="subject-error" role="alert" className="mt-1 text-xs text-red-400">
+                      {errors.subject.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -131,12 +161,21 @@ export function Contact() {
                   </label>
                   <textarea
                     id="message"
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
                     rows={5}
-                    {...register('message', { required: 'Message is required', minLength: { value: 10, message: 'Message is too short' } })}
+                    {...register('message', {
+                      required: 'Message is required',
+                      minLength: { value: 10, message: 'Message is too short' },
+                    })}
                     className="w-full resize-none rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-indigo/60"
                     placeholder="Tell me a bit about what you're building..."
                   />
-                  {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message.message}</p>}
+                  {errors.message && (
+                    <p id="message-error" role="alert" className="mt-1 text-xs text-red-400">
+                      {errors.message.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -156,17 +195,37 @@ export function Contact() {
                   )}
                 </button>
 
-                {status === 'success' && (
-                  <p className="flex items-center gap-2 text-sm text-accent-cyan">
-                    <CheckCircle2 size={16} /> Message sent — I'll reply soon.
-                  </p>
-                )}
-                {status === 'error' && (
-                  <p className="flex items-center gap-2 text-sm text-red-400">
-                    <AlertCircle size={16} /> EmailJS isn't configured yet — add your credentials in
-                    src/constants/index.ts.
-                  </p>
-                )}
+                <div role="status">
+                  {status === 'success' && (
+                    <p className="flex items-center gap-2 text-sm text-accent-cyan">
+                      <CheckCircle2 size={16} className="shrink-0" /> Message sent — I'll reply soon.
+                    </p>
+                  )}
+                  {status === 'mailto' && (
+                    <p className="flex items-center gap-2 text-sm text-ink-dim">
+                      <Mail size={16} className="shrink-0" />
+                      <span>
+                        Your email app should open with this message ready to send. If it doesn't, write to{' '}
+                        <a href={`mailto:${personal.email}`} className="text-ink underline">
+                          {personal.email}
+                        </a>
+                        .
+                      </span>
+                    </p>
+                  )}
+                  {status === 'error' && (
+                    <p className="flex items-center gap-2 text-sm text-red-400">
+                      <AlertCircle size={16} className="shrink-0" />
+                      <span>
+                        Something went wrong and your message wasn't sent. Please email me at{' '}
+                        <a href={`mailto:${personal.email}`} className="underline">
+                          {personal.email}
+                        </a>
+                        .
+                      </span>
+                    </p>
+                  )}
+                </div>
               </form>
             </Card>
           </motion.div>

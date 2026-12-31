@@ -24,7 +24,7 @@ export function Certifications() {
               <Card className="h-full">
                 <Award size={20} className="text-accent-indigo" />
                 <p className="mt-3 font-display text-sm font-semibold leading-snug text-ink">{cert.title}</p>
-                <p className="mt-1 text-xs text-ink-dim">{cert.issuer}</p>
+                {cert.issuer && <p className="mt-1 text-xs text-ink-dim">{cert.issuer}</p>}
                 {(cert.year || cert.location) && (
                   <p className="mt-2 font-mono text-[11px] text-ink-faint">
                     {[cert.year, cert.location].filter(Boolean).join(' · ')}

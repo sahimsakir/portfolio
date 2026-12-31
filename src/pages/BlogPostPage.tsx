@@ -7,30 +7,6 @@ import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
 import { fadeUp, viewportOnce } from '@/animations/variants';
 
-function ReadProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      const total = scrollHeight - clientHeight;
-      setProgress(total > 0 ? (scrollTop / total) * 100 : 0);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <div className="fixed left-0 top-0 z-50 h-[3px] w-full bg-transparent">
-      <motion.div
-        className="h-full bg-grad-primary"
-        style={{ width: `${progress}%` }}
-        transition={{ duration: 0.1 }}
-      />
-    </div>
-  );
-}
-
 function RelatedPosts({ current }: { current: { slug: string; tags: string[] } }) {
   const related = blogPosts
     .filter((p) => p.slug !== current.slug && p.tags.some((t) => current.tags.includes(t)))
@@ -93,7 +69,6 @@ export function BlogPostPage() {
 
   return (
     <>
-      <ReadProgress />
       <SEO title={`${post.title} — Sahim Sakir`} description={post.excerpt} />
 
       <div className="relative h-[45vh] w-full overflow-hidden pt-16 sm:h-[52vh]">
@@ -175,13 +150,6 @@ export function BlogPostPage() {
           <span className="mr-1 font-mono text-xs text-ink-faint">Tagged:</span>
           {post.tags.map((t) => <Badge key={t}>{t}</Badge>)}
         </motion.div>
-
-        {post.isPlaceholderCover && (
-          <p className="mt-6 font-mono text-[11px] text-ink-faint">
-            placeholder — replace cover image and content in{' '}
-            <code className="text-accent-indigo">src/data/blog.ts</code> before publishing.
-          </p>
-        )}
 
         {/* Prev / Next navigation */}
         {(prevPost || nextPost) && (

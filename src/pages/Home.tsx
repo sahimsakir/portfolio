@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { HAS_PROJECTS } from '@/constants';
+import { scrollToId } from '@/utils/helpers';
 import { SEO } from '@/components/common/SEO';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
@@ -9,40 +11,24 @@ import { Projects } from '@/components/sections/Projects';
 import { Achievements } from '@/components/sections/Achievements';
 import { Education } from '@/components/sections/Education';
 import { Certifications } from '@/components/sections/Certifications';
+import { Volunteering } from '@/components/sections/Volunteering';
 import { TechStack } from '@/components/sections/TechStack';
 import { Contact } from '@/components/sections/Contact';
 
 export function Home() {
-  const location = useLocation();
+  const { hash } = useLocation();
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-    const target = (location.state as { scrollTo?: string } | null)?.scrollTo;
-
-    if (!target) {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-      window.dispatchEvent(new Event('scroll'));
-      return;
-    }
-
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.dispatchEvent(new Event('scroll'));
 
-    let tries = 0;
-    const scroll = () => {
-      const el = document.querySelector(target) as HTMLElement | null;
-      if (el && el.offsetTop > 0) {
-        const top = el.offsetTop - 72;
-        window.scrollTo({ top, behavior: 'smooth' });
-        setTimeout(() => {
-          window.dispatchEvent(new Event('scroll'));
-        }, 650);
-      } else if (++tries < 40) {
-        setTimeout(scroll, 50);
-      }
-    };
-    requestAnimationFrame(scroll);
-  }, []);
+    // Links such as /#contact: wait for layout, then scroll to the section.
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => scrollToId(hash));
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
 
   return (
     <>
@@ -54,10 +40,11 @@ export function Home() {
       <About />
       <Skills />
       <Experience />
-      <Projects />
+      {HAS_PROJECTS && <Projects />}
       <Achievements />
       <Education />
       <Certifications />
+      <Volunteering />
       <TechStack />
       <Contact />
     </>

@@ -5,7 +5,7 @@ import { Menu, X, Moon, Sun, Download } from 'lucide-react';
 import { NAV_LINKS } from '@/constants';
 import { personal } from '@/data/resume';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { useTheme } from '@/context/ThemeContext';
+import { useTheme } from '@/context/theme';
 import { scrollToId, cn } from '@/utils/helpers';
 
 const anchorIds = NAV_LINKS.filter((l) => l.type === 'anchor').map((l) => l.href.replace('#', ''));
@@ -190,6 +190,7 @@ export function Header() {
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-ink md:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>

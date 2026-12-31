@@ -8,13 +8,15 @@ import blog5Placeholder from '@/assets/images/blog-5-placeholder.svg';
 import blog6Placeholder from '@/assets/images/blog-6-placeholder.svg';
 import blog7Placeholder from '@/assets/images/blog-7-placeholder.svg';
 
-export const blogPosts: BlogPost[] = [
+// Posts marked `draft: true` are never shown on the site. Write the post, set a real date, then
+// delete the `draft` line to publish. The blog routes and nav link appear once one is published.
+const allPosts: BlogPost[] = [
   {
     slug: 'scaling-laravel-for-high-traffic',
     title: 'PLACEHOLDER — Scaling Laravel for high-traffic ad platforms',
     excerpt: 'Notes on the architecture decisions that got a Laravel monolith handling millions of daily ad requests without falling over.',
     coverImage: blog1Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '6 min read',
     tags: ['Laravel', 'Performance', 'Architecture'],
@@ -29,7 +31,7 @@ export const blogPosts: BlogPost[] = [
     title: 'PLACEHOLDER — Building a repeatable deploy pipeline with Docker and Terraform',
     excerpt: 'How standardizing infrastructure-as-code cut environment drift and got deployments down to a single command.',
     coverImage: blog2Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '5 min read',
     tags: ['Docker', 'Terraform', 'DevOps', 'AWS'],
@@ -44,7 +46,7 @@ export const blogPosts: BlogPost[] = [
     title: 'PLACEHOLDER — MySQL vs MongoDB: what actually decided it for us',
     excerpt: 'A practical look at choosing between relational and document stores for a reporting system with mixed data shapes.',
     coverImage: blog3Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '4 min read',
     tags: ['MySQL', 'MongoDB', 'Databases'],
@@ -59,7 +61,7 @@ export const blogPosts: BlogPost[] = [
     title: 'PLACEHOLDER — Zero-downtime deployments with AWS ECS and Blue/Green',
     excerpt: 'A step-by-step walkthrough of setting up blue/green deployments on ECS to eliminate downtime during releases.',
     coverImage: blog4Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '7 min read',
     tags: ['AWS', 'DevOps', 'ECS'],
@@ -74,7 +76,7 @@ export const blogPosts: BlogPost[] = [
     title: 'PLACEHOLDER — Redis caching strategies that actually move the needle in Laravel',
     excerpt: 'Cache invalidation is hard. These are the three patterns I keep reaching for when a Laravel app starts slowing down under load.',
     coverImage: blog5Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '5 min read',
     tags: ['Redis', 'Laravel', 'Performance'],
@@ -89,7 +91,7 @@ export const blogPosts: BlogPost[] = [
     title: 'PLACEHOLDER — Nginx and PHP-FPM tuning for high-concurrency Laravel apps',
     excerpt: 'The server-level changes that cut our p95 response time by 35% without touching a single line of application code.',
     coverImage: blog6Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '6 min read',
     tags: ['Nginx', 'PHP', 'Performance', 'DevOps'],
@@ -104,7 +106,7 @@ export const blogPosts: BlogPost[] = [
     title: 'PLACEHOLDER — MongoDB aggregation pipelines for analytics at scale',
     excerpt: 'How we replaced a batch of slow report queries with a single aggregation pipeline, reducing report generation from 40s to under 2s.',
     coverImage: blog7Placeholder,
-    isPlaceholderCover: true,
+    draft: true,
     date: 'Draft',
     readTime: '8 min read',
     tags: ['MongoDB', 'Databases', 'Performance'],
@@ -115,6 +117,8 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+export const blogPosts = allPosts.filter((post) => !post.draft);
 
 export const POSTS_PER_PAGE = 4;
 

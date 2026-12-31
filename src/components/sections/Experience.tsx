@@ -60,11 +60,6 @@ export function Experience() {
                   ))}
                 </div>
 
-                {item.isPlaceholderLogo && (
-                  <p className="mt-4 font-mono text-[11px] text-ink-faint">
-                    company logo is a placeholder — swap in the real mark when available
-                  </p>
-                )}
               </Card>
             </motion.div>
           ))}

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Github, Linkedin, Download, ArrowDown, Sparkles, BadgeCheck } from 'lucide-react';
 import { personal, socialLinks, achievements } from '@/data/resume';
 import { scrollToId, createRipple } from '@/utils/helpers';
-import { useMousePosition } from '@/hooks/useMousePosition';
+import { useMousePosition, useParallax } from '@/hooks/useMousePosition';
 
 const rotatingTitles = [
   'Senior Software Engineer',
@@ -42,6 +42,8 @@ function RotatingTitle() {
 
 export function Hero() {
   const mouse = useMousePosition();
+  const topGlow = useParallax(mouse, 24);
+  const bottomGlow = useParallax(mouse, -18);
   const years = achievements.find((a) => a.label.includes('Years'))?.value ?? 5;
   const projects = achievements.find((a) => a.label.includes('Projects'))?.value ?? 10;
 
@@ -52,11 +54,11 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-grad-radial" />
       <motion.div
         className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent-indigo/20 blur-[120px]"
-        style={{ x: mouse.x * 24, y: mouse.y * 24 }}
+        style={topGlow}
       />
       <motion.div
         className="pointer-events-none absolute bottom-[-15%] left-[-10%] h-[420px] w-[420px] rounded-full bg-accent-cyan/20 blur-[120px]"
-        style={{ x: mouse.x * -18, y: mouse.y * -18 }}
+        style={bottomGlow}
       />
 
       <div className="container-shell relative z-10 grid gap-16 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">

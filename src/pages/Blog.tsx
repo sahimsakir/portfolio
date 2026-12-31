@@ -9,7 +9,7 @@ import { blogPosts, getAllTags, POSTS_PER_PAGE } from '@/data/blog';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
 import { fadeUp, scaleIn, viewportOnce } from '@/animations/variants';
-import { useMousePosition } from '@/hooks/useMousePosition';
+import { useMousePosition, useParallax } from '@/hooks/useMousePosition';
 import { cn } from '@/utils/helpers';
 
 function FeaturedPost() {
@@ -147,6 +147,8 @@ function Pagination({ page, total, onChange }: { page: number; total: number; on
 
 export function Blog() {
   const mouse = useMousePosition();
+  const topGlow = useParallax(mouse, 20);
+  const bottomGlow = useParallax(mouse, -14);
   const [search, setSearch] = useState('');
   const [activeTag, setActiveTag] = useState('All');
   const [page, setPage] = useState(1);
@@ -159,13 +161,12 @@ export function Blog() {
 
   useEffect(() => { setPage(1); }, [search, activeTag]);
 
-  const rest = blogPosts.slice(1);
-  const filtered = useMemo(() => rest.filter((p) => {
+  const filtered = useMemo(() => blogPosts.slice(1).filter((p) => {
     const matchTag = activeTag === 'All' || p.tags.includes(activeTag);
     const q = search.toLowerCase();
     const matchSearch = !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
     return matchTag && matchSearch;
-  }), [rest, activeTag, search]);
+  }), [activeTag, search]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
   const pagePosts = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
@@ -183,11 +184,11 @@ export function Blog() {
         <div className="pointer-events-none absolute inset-0 bg-grad-radial" />
         <motion.div
           className="pointer-events-none absolute -top-40 right-[-10%] h-[440px] w-[440px] rounded-full bg-accent-indigo/15 blur-[120px]"
-          style={{ x: mouse.x * 20, y: mouse.y * 20 }}
+          style={topGlow}
         />
         <motion.div
           className="pointer-events-none absolute bottom-0 left-[-8%] h-[320px] w-[320px] rounded-full bg-accent-cyan/15 blur-[100px]"
-          style={{ x: mouse.x * -14, y: mouse.y * -14 }}
+          style={bottomGlow}
         />
 
         <div className="container-shell relative z-10 py-20">
@@ -261,11 +262,13 @@ export function Blog() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search posts…"
+                aria-label="Search posts"
                 className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2.5 pl-9 pr-9 font-mono text-sm text-ink placeholder:text-ink-faint outline-none transition-colors focus:border-accent-indigo/50"
               />
               {search && (
                 <button
                   onClick={() => setSearch('')}
+                  aria-label="Clear search"
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-faint hover:text-ink"
                 >
                   <X size={13} />
@@ -366,7 +369,6 @@ export function Blog() {
               </h3>
               <p className="mx-auto mt-3 max-w-md text-sm text-ink-dim">
                 Working on detailed write-ups of production engineering experiences.
-                Add your real articles in <code className="font-mono text-xs text-accent-indigo">src/data/blog.ts</code>.
               </p>
               <Link
                 to="/#contact"

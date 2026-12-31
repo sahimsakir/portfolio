@@ -5,7 +5,7 @@ export function cn(...classes: Array<string | false | null | undefined>): string
 }
 
 export function scrollToId(id: string) {
-  const el = document.querySelector(id) as HTMLElement | null;
+  const el = document.getElementById(id.replace('#', ''));
   if (!el) return;
   // Use window.scrollTo with absolute offsetTop instead of scrollIntoView —
   // scrollIntoView is relative to the current viewport position and can silently

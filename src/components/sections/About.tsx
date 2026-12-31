@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { MapPin, Mail, Phone } from 'lucide-react';
+import { MapPin, Mail, Phone, Languages } from 'lucide-react';
 import { personal, experience } from '@/data/resume';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { fadeUp, viewportOnce } from '@/animations/variants';
@@ -25,11 +25,6 @@ export function About() {
                 className="aspect-square w-full rounded-xl object-cover"
               />
             </div>
-            {personal.isPlaceholderPhoto && (
-              <p className="mt-2 text-center font-mono text-[11px] text-ink-faint">
-                placeholder — replace with real headshot
-              </p>
-            )}
 
             <div className="mt-6 space-y-3 font-mono text-sm text-ink-dim">
               <p className="flex items-center gap-2">
@@ -40,6 +35,9 @@ export function About() {
               </p>
               <p className="flex items-center gap-2">
                 <Phone size={14} className="text-accent-indigo" /> {personal.phone}
+              </p>
+              <p className="flex items-center gap-2">
+                <Languages size={14} className="text-accent-indigo" /> {personal.languages.join(' · ')}
               </p>
             </div>
           </motion.div>

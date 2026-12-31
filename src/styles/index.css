@@ -144,3 +144,12 @@ html.light .text-ink {
 html.light .text-ink-dim {
   color: #52525b !important;
 }
+
+html.light .text-ink-faint,
+html.light .placeholder\:text-ink-faint::placeholder {
+  color: #5c5c66 !important;
+}
+
+html.light .bg-surface-elevated {
+  background-color: #ffffff;
+}

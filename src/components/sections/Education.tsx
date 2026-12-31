@@ -31,7 +31,9 @@ export function Education() {
                     <span className="font-mono text-xs text-ink-faint">{item.duration}</span>
                   </div>
                   <p className="mt-1 text-sm text-accent-indigo">{item.institution}</p>
-                  <p className="mt-1 font-mono text-xs text-ink-faint">{item.location}</p>
+                  <p className="mt-1 font-mono text-xs text-ink-faint">
+                    {[item.location, item.result].filter(Boolean).join(' · ')}
+                  </p>
                 </div>
               </Card>
             </motion.div>

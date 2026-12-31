@@ -7,11 +7,11 @@ interface LoaderProps {
 }
 
 const steps = [
-  { label: 'git commit -m "ship it"', icon: GitCommit, duration: 420 },
-  { label: 'npm install', icon: Package, duration: 480 },
-  { label: 'compiling typescript...', icon: Code2, duration: 460 },
-  { label: 'running tests...', icon: TestTube2, duration: 420 },
-  { label: 'deploying application...', icon: Rocket, duration: 460 },
+  { label: 'git commit -m "ship it"', icon: GitCommit, duration: 210 },
+  { label: 'npm install', icon: Package, duration: 240 },
+  { label: 'compiling typescript...', icon: Code2, duration: 230 },
+  { label: 'running tests...', icon: TestTube2, duration: 210 },
+  { label: 'deploying application...', icon: Rocket, duration: 230 },
 ];
 
 export function Loader({ isLoading }: LoaderProps) {
@@ -29,7 +29,7 @@ export function Loader({ isLoading }: LoaderProps) {
         if (cancelled) return;
         setStepIndex(i + 1);
         if (i === steps.length - 1) {
-          setTimeout(() => !cancelled && setDone(true), 200);
+          setTimeout(() => !cancelled && setDone(true), 60);
         }
       }, elapsed);
     });

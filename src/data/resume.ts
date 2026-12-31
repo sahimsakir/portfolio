@@ -6,23 +6,16 @@ import type {
   EducationItem,
   CertificationItem,
   AchievementStat,
+  VolunteerItem,
 } from '@/types';
 
-import profilePlaceholder from '@/assets/images/profile.jpeg';
+import profilePhoto from '@/assets/images/profile.jpeg';
 import logoJbConnect from '@/assets/images/jbc-favicon.jpg';
 import logoAdplay from '@/assets/images/adplay_mobile_logo.jpeg';
 import logoNvisio from '@/assets/images/nvisio_solutions_logo.jpeg';
 import logoBanglamark from '@/assets/images/banglamark.jpg';
 import project1Placeholder from '@/assets/images/project-porfolio-1.png';
-import project2Placeholder from '@/assets/images/project-2-placeholder.svg';
-import project3Placeholder from '@/assets/images/project-3-placeholder.svg';
 import project4Placeholder from '@/assets/images/project-4-placeholder.svg';
-
-/**
- * ⚠️ PLACEHOLDER NOTICE
- * Fields marked "PLACEHOLDER" below are not present on the source resume
- * and must be replaced with real content before shipping this site.
- */
 
 export const personal = {
   name: 'Sahim Sakir',
@@ -30,14 +23,12 @@ export const personal = {
   title: 'Senior Software Engineer',
   headline: 'Backend & Cloud Engineer building scalable Laravel systems on AWS',
   location: 'Dhaka, Bangladesh',
-  address: 'Flat: 1A, House: 1/E, Road: 11, Block: G, Bashundhara R/A, Dhaka-1229',
   email: 'sahimsakir@gmail.com',
   phone: '01516117503',
-  // PLACEHOLDER: replace with real headshot at src/assets/images/profile-photo.jpg
-  photo: profilePlaceholder,
-  isPlaceholderPhoto: true,
+  photo: profilePhoto,
   summary:
     'I am a dedicated Software Engineer specializing in Laravel and PHP, with expertise in MySQL, MongoDB, AWS, and Docker. I focus on building scalable, high-performance applications while ensuring efficient backend architecture, security, and server management. Proficient in HTML, CSS, and JavaScript, I create seamless user experiences. My skills in cloud deployment and DevOps enhance system efficiency and reliability. Passionate about problem-solving and continuous learning, I thrive on developing innovative, user-friendly solutions.',
+  languages: ['Bengali', 'English'],
   resumeUrl: '/resume.pdf',
 };
 
@@ -140,17 +131,16 @@ export const experience: ExperienceItem[] = [
   {
     id: 'jbconnect',
     company: 'JB Connect Ltd.',
-    // PLACEHOLDER: replace with real logo at src/assets/images/logo-jbconnect.svg
     logo: logoJbConnect,
-    isPlaceholderLogo: true,
     position: 'Senior Lead Software Engineer',
     duration: '06/2024 — Present',
     location: 'Dhaka, Bangladesh',
     summary: [
       'Designed and enhanced system architectures for 10+ large-scale projects, improving scalability and maintainability.',
-      'Drove Laravel, AWS, Docker and CI/CD adoption, resulting in 30% faster deployment cycles.',
-      'Owned cloud infrastructure across EC2, ECS, S3, RDS, SQS, Lambda and CloudWatch.',
-      'Directed DevOps tooling strategy using Docker, AWS CDK and Terraform.',
+      'Used Laravel, AWS, Docker and CI/CD to achieve 30% faster deployment cycles.',
+      'Work across AWS services including EC2, ECS, S3, RDS, SQS, Lambda and CloudWatch.',
+      'Manage containers and infrastructure as code with Docker, AWS CDK and Terraform.',
+      'Build RESTful APIs and WebSocket services backed by MySQL, PostgreSQL and Redis.',
     ],
     technologies: [
       'Laravel',
@@ -170,7 +160,6 @@ export const experience: ExperienceItem[] = [
     id: 'adplay',
     company: 'AdPlay Technology Ltd.',
     logo: logoAdplay,
-    isPlaceholderLogo: true,
     position: 'Software Engineer',
     duration: '09/2023 — 05/2024',
     location: 'Dhaka, Bangladesh',
@@ -179,6 +168,7 @@ export const experience: ExperienceItem[] = [
       'Designed and optimized RESTful APIs handling millions of ad requests with low latency.',
       'Refactored legacy codebases, reducing technical debt by 30%.',
       'Optimized MySQL and MongoDB queries and indexes, improving data retrieval speed by 40%.',
+      'Implemented automated data pipelines and scheduled jobs to process large volumes of ad analytics data.',
       'Integrated third-party ad and real-time bidding (RTB) APIs, improving targeting and fill rates.',
       'Tuned Apache/Nginx and PHP-FPM configurations, cutting response times by 35% and sustaining 99.9% uptime.',
     ],
@@ -186,9 +176,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: 'nvisio',
-    company: 'NVISIO Solution Ltd.',
+    company: 'Nvisio Solutions Ltd.',
     logo: logoNvisio,
-    isPlaceholderLogo: true,
     position: 'Full Stack Developer',
     duration: '02/2022 — 08/2023',
     location: 'Dhaka, Bangladesh',
@@ -216,7 +205,6 @@ export const experience: ExperienceItem[] = [
     id: 'banglamark',
     company: 'Banglamark Group Ltd.',
     logo: logoBanglamark,
-    isPlaceholderLogo: true,
     position: 'Development & Project Engineer',
     duration: '02/2021 — 02/2022',
     location: 'Dhaka, Bangladesh',
@@ -230,16 +218,68 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-// PLACEHOLDER: entire projects array — no dedicated project section existed on the
-// source resume. Replace title/description/links/screenshot for each entry below.
-export const projects: ProjectItem[] = [
+// Entries marked `draft: true` are never shown on the site. Fill in the real details, then
+// delete the `draft` line to publish. The section and nav link appear once one is published.
+const allProjects: ProjectItem[] = [
+  {
+    id: 'ad-serving-backend',
+    title: 'Ad-Tech Backend & Reporting',
+    context: 'AdPlay Technology',
+    description:
+      'Backend services and RESTful APIs for high-traffic ad platforms, handling millions of ad requests with low latency.',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'MongoDB', 'AWS', 'Nginx'],
+    github: null,
+    demo: null,
+    features: [
+      'Query and index tuning that improved data retrieval speed by 40%',
+      'Real-time bidding and third-party ad API integrations',
+      'Tracking and reporting for advertisers and publishers',
+      'Server tuning that cut response times by 35%',
+    ],
+    featured: true,
+  },
+  {
+    id: 'report-sync',
+    title: 'Multi-Database Report Sync',
+    context: 'Nvisio Solutions',
+    description:
+      'Expanded a report-syncing application that brings together data from MongoDB, MySQL and SQL Server on AWS.',
+    technologies: ['Laravel', 'MongoDB', 'MySQL', 'SQL Server', 'AWS'],
+    github: null,
+    demo: null,
+    features: ['Reduced data sync time by 40%', 'Worked across three database engines'],
+    featured: true,
+  },
+  {
+    id: 'ecommerce-admin',
+    title: 'E-Commerce Admin & Storefront',
+    context: 'Banglamark Group',
+    description:
+      'Managed and upgraded the admin panel and front end of an e-commerce platform with 500K+ products.',
+    technologies: ['Laravel', 'JavaScript', 'Bootstrap', 'HTML', 'CSS'],
+    github: null,
+    demo: null,
+    features: ['Catalogue of 500K+ products', 'Covered both the admin panel and the front end'],
+    featured: false,
+  },
+  {
+    id: 'coupon-platform',
+    title: 'Coupon & Deals Platform',
+    context: 'Banglamark Group',
+    description: 'Expanded a coupon and deals platform and optimized its front-end performance.',
+    technologies: ['Laravel', 'JavaScript', 'Bootstrap', 'HTML', 'CSS'],
+    github: null,
+    demo: null,
+    features: ['Increased daily transactions by 35%', 'Optimized front-end performance'],
+    featured: false,
+  },
   {
     id: 'project-1',
     title: 'PLACEHOLDER — Ad Analytics Platform',
     description:
       'PLACEHOLDER — A high-throughput ad analytics dashboard processing real-time bidding data with automated reporting pipelines. Replace with your real project description.',
     screenshot: project1Placeholder,
-    isPlaceholderScreenshot: true,
+    draft: true,
     technologies: ['Laravel', 'MySQL', 'MongoDB', 'AWS', 'Redis'],
     github: null,
     demo: null,
@@ -250,44 +290,12 @@ export const projects: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'project-2',
-    title: 'PLACEHOLDER — Multi-Region Report Sync Engine',
-    description:
-      'PLACEHOLDER — A syncing service unifying MongoDB, MySQL and SQL Server data sources for consistent cross-region reporting. Replace with your real project description.',
-    screenshot: project2Placeholder,
-    isPlaceholderScreenshot: true,
-    technologies: ['Laravel', 'AWS', 'MongoDB', 'MySQL', 'SQL Server'],
-    github: null,
-    demo: null,
-    challenges: 'PLACEHOLDER — describe the hardest technical problem you solved.',
-    solution: 'PLACEHOLDER — describe your approach and why it worked.',
-    architecture: 'PLACEHOLDER — describe the system architecture.',
-    features: ['PLACEHOLDER feature one', 'PLACEHOLDER feature two', 'PLACEHOLDER feature three'],
-    featured: true,
-  },
-  {
-    id: 'project-3',
-    title: 'PLACEHOLDER — E-Commerce Catalogue Admin',
-    description:
-      'PLACEHOLDER — An admin panel and storefront handling 500K+ products with inventory and tender workflows. Replace with your real project description.',
-    screenshot: project3Placeholder,
-    isPlaceholderScreenshot: true,
-    technologies: ['Laravel', 'JavaScript', 'Bootstrap', 'MySQL'],
-    github: null,
-    demo: null,
-    challenges: 'PLACEHOLDER — describe the hardest technical problem you solved.',
-    solution: 'PLACEHOLDER — describe your approach and why it worked.',
-    architecture: 'PLACEHOLDER — describe the system architecture.',
-    features: ['PLACEHOLDER feature one', 'PLACEHOLDER feature two', 'PLACEHOLDER feature three'],
-    featured: false,
-  },
-  {
     id: 'project-4',
     title: 'PLACEHOLDER — Infrastructure-as-Code Toolkit',
     description:
       'PLACEHOLDER — A Terraform + AWS CDK toolkit standardizing deployments across environments, cutting release time by 30%. Replace with your real project description.',
     screenshot: project4Placeholder,
-    isPlaceholderScreenshot: true,
+    draft: true,
     technologies: ['Terraform', 'AWS CDK', 'Docker', 'CI/CD'],
     github: null,
     demo: null,
@@ -299,6 +307,8 @@ export const projects: ProjectItem[] = [
   },
 ];
 
+export const projects = allProjects.filter((project) => !project.draft);
+
 export const education: EducationItem[] = [
   {
     id: 'aiub',
@@ -306,19 +316,32 @@ export const education: EducationItem[] = [
     degree: 'Bachelor of Science in Computer Science & Engineering',
     duration: '01/2017 — 06/2020',
     location: 'Dhaka, Bangladesh',
+    result: 'CGPA 3.68 / 4.00',
   },
 ];
 
 export const certifications: CertificationItem[] = [
-  { id: 'cert-1', title: 'Certified DevOps Engineering', issuer: 'PLACEHOLDER — issuing body' },
-  { id: 'cert-2', title: 'The Ideas Challenge', issuer: 'PLACEHOLDER — issuing body', year: '2018' },
-  { id: 'cert-3', title: 'Hult Prize', issuer: 'American International University-Bangladesh', year: '2018' },
+  { id: 'cert-1', title: 'Certified DevOps Engineering' },
+  { id: 'cert-2', title: 'The Ideas Challenge', year: '2018' },
+  {
+    id: 'cert-3',
+    title: 'Hult Prize — Organizing Committee',
+    issuer: 'American International University-Bangladesh',
+    year: '2018–19',
+  },
   {
     id: 'cert-4',
-    title: 'Disaster Response Exercise & Exchange',
-    issuer: 'Bangladesh Army',
+    title: 'Disaster Response Exercise & Exchange (DREE)',
+    issuer: 'Ministry of Disaster Management and Relief & Armed Forces Division',
     year: '2019',
     location: 'Dhaka, Bangladesh',
+  },
+  {
+    id: 'cert-9',
+    title: 'Search and Rescue Training',
+    issuer: 'Bangladesh Red Crescent Society',
+    year: '2015',
+    location: 'Chattogram, Bangladesh',
   },
   {
     id: 'cert-5',
@@ -335,19 +358,48 @@ export const certifications: CertificationItem[] = [
     location: 'Chattogram, Bangladesh',
   },
   {
+    id: 'cert-10',
+    title: '4th Divisional Red Crescent Youth Training Camp',
+    issuer: 'Bangladesh Red Crescent Society',
+    year: '2010',
+    location: 'Chattogram, Bangladesh',
+  },
+  {
     id: 'cert-7',
-    title: 'Basic & First Aid Training',
-    issuer: 'Red Crescent Youth Chittagong',
+    title: 'Red Cross & Red Crescent Basic Training',
+    issuer: 'Bangladesh Red Crescent Society',
     year: '2007',
     location: 'Chattogram, Bangladesh',
   },
-  { id: 'cert-8', title: 'Cyber Crime Awareness Program', issuer: 'PLACEHOLDER — issuing body' },
+  { id: 'cert-8', title: 'Cyber Crime Awareness Program' },
 ];
 
-// PLACEHOLDER: verify these figures — derived estimates from resume timeline, not stated explicitly.
+export const volunteering: VolunteerItem[] = [
+  {
+    id: 'red-crescent',
+    role: 'Deputy Chief, Blood & Service',
+    organisation: 'Bangladesh Red Crescent Society, Chattogram',
+  },
+  {
+    id: 'fire-service',
+    role: 'Community Volunteer',
+    organisation: 'Fire Service & Civil Defense, Chattogram',
+  },
+  {
+    id: 't20-world-cup',
+    role: 'Medical Officer',
+    organisation: 'ICC T20 World Cup 2014, Chattogram',
+  },
+  {
+    id: 'shomoy',
+    role: 'General Member',
+    organisation: 'AIUB Social Welfare Club Shomoy',
+  },
+];
+
 export const achievements: AchievementStat[] = [
-  { label: 'Years of Experience', value: 6, suffix: '+' },
-  { label: 'Large-Scale Projects', value: 20, suffix: '+' },
+  { label: 'Years of Experience', value: 5, suffix: '+' },
+  { label: 'Large-Scale Projects', value: 10, suffix: '+' },
   { label: 'Companies Worked', value: 4 },
   { label: 'Core Technologies', value: 20, suffix: '+' },
 ];
